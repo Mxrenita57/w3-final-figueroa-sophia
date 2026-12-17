@@ -32,11 +32,11 @@
               tabindex="-1"
               class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
-              <li><a class="text-2xl" href="./index.html">Accueil</a></li>
+              <li><a class="text-2xl" href="./index.html" data-navlink="accueil">Accueil</a></li>
               <li>
-                <a class="text-2xl" href="./jeu.html">Jeu</a>
+                <a class="text-2xl" href="./jeu.html" data-navlink="jeu">Jeu</a>
               </li>
-              <li><a class="text-2xl" href="./contact.html">Contact</a></li>
+              <li><a class="text-2xl" href="./contact.html" data-navlink="contact">Contact</a></li>
             </ul>
           </div>
           <img
@@ -48,15 +48,30 @@
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li><a class="text-2xl" href="./index.html">Accueil</a></li>
+            <li><a class="text-2xl" href="./index.html" data-navlink="accueil">Accueil</a></li>
             <li>
-              <a class="text-2xl" href="jeu.html">Jeu</a>
+              <a class="text-2xl" href="jeu.html" data-navlink="jeu">Jeu</a>
             </li>
-            <li><a class="text-2xl" href="contact.html">Contact</a></li>
+            <li><a class="text-2xl" href="contact.html" data-navlink="contact">Contact</a></li>
           </ul>
         </div>
         <div class="navbar-end">
-          <label class="swap swap-rotate">
+          <!-- Lecteur audio : reste en dehors de Barba -->
+<audio id="musique" loop>
+  <source src="/src/assets/audio/Assets___Audio_atlasaudio-spy-theme-617610.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Bouton audio ON / OFF -->
+<label id="bouton-son" class="swap swap-rotate">
+  <input type="checkbox" id="musicCheckbox">
+
+  <!-- Musique désactivée -->
+  <div class="swap-off h-10 w-10 fill-current icon-audio-lines-off"></div>
+
+  <!-- Musique activée -->
+  <div class="swap-on h-10 w-10 fill-current icon-audio-lines"></div>
+</label>
+<label class="swap swap-rotate">
             <!-- this hidden checkbox controls the state -->
             <input type="checkbox" class="theme-controller" value="cagoule-dark" />
 
@@ -85,7 +100,8 @@
         </div>
       </div>
     </header>
-    <main>
+    <div data-barba="wrapper">
+    <main data-barba="container" data-barba-namespace="contact">
       
 <section class="contact min-h-screen bg-base-100 flex flex-col items-center justify-center p-10">
 
@@ -118,28 +134,26 @@
       </label>
       <input
         type="email"
-        name="email"
+        name="courriel"
         placeholder="exemple@email.com"
         class="input input-bordered w-full"
         required
       />
     </div>
 
-    <!-- Sujet -->
     <div class="form-control">
       <label class="label">
         <span class="label-text font-semibold">Sujet</span>
       </label>
       <input
         type="text"
-        name="_subject"
+        name="sujet"
         placeholder="Sujet de votre message"
         class="input input-bordered w-full"
         required
       />
     </div>
 
-    <!-- Message -->
     <div class="form-control">
       <label class="label">
         <span class="label-text font-semibold">Message</span>
@@ -152,20 +166,19 @@
       ></textarea>
     </div>
 
-    <!-- Configuration FormSubmit -->
     <input type="hidden" name="_captcha" value="true" />
     <input type="hidden" name="_template" value="table" />
 
-    <!-- Bouton -->
     <button type="submit" class="btn btn-primary w-full">
       Envoyer le message
     </button>
-
+<div id="retour-envoi" role="alert"></div>
   </form>
 
 </section>
 
     </main>
+    </div>
     <footer
       class="footer footer-horizontal footer-center bg-primary text-primary-content p-5 h-35"
     >

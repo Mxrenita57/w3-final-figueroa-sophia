@@ -32,11 +32,11 @@
               tabindex="-1"
               class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
-              <li><a class="text-2xl" href="./index.html">Accueil</a></li>
+              <li><a class="text-2xl" href="./index.html" data-navlink="accueil">Accueil</a></li>
               <li>
-                <a class="text-2xl" href="./jeu.html">Jeu</a>
+                <a class="text-2xl" href="./jeu.html" data-navlink="jeu">Jeu</a>
               </li>
-              <li><a class="text-2xl" href="./contact.html">Contact</a></li>
+              <li><a class="text-2xl" href="./contact.html" data-navlink="contact">Contact</a></li>
             </ul>
           </div>
           <img
@@ -48,14 +48,33 @@
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li><a class="text-2xl" href="./index.html">Accueil</a></li>
+            <li><a class="text-2xl" href="./index.html" data-navlink="accueil">Accueil</a></li>
             <li>
-              <a class="text-2xl" href="./jeu.html">Jeu</a>
+              <a class="text-2xl" href="./jeu.html" data-navlink="jeu">Jeu</a>
             </li>
-            <li><a class="text-2xl" href="./contact.html">Contact</a></li>
+            <li><a class="text-2xl" href="./contact.html" data-navlink="contact">Contact</a></li>
           </ul>
         </div>
         <div class="navbar-end">
+
+        
+<!-- Lecteur audio : reste en dehors de Barba -->
+<audio id="musique" loop>
+  <source src="/src/assets/audio/Assets___Audio_atlasaudio-spy-theme-617610.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Bouton audio ON / OFF -->
+<label id="bouton-son" class="swap swap-rotate">
+  <input type="checkbox" id="musicCheckbox">
+
+  <!-- Musique désactivée -->
+  <div class="swap-off h-10 w-10 fill-current icon-audio-lines-off"></div>
+
+  <!-- Musique activée -->
+  <div class="swap-on h-10 w-10 fill-current icon-audio-lines"></div>
+</label>
+
+
           <label class="swap swap-rotate">
             <!-- this hidden checkbox controls the state -->
             <input type="checkbox" class="theme-controller" value="cagoule-dark" />
@@ -85,22 +104,23 @@
         </div>
       </div>
     </header>
-    <main>
+    <div data-barba="wrapper">
+    <main data-barba="container" data-barba-namespace="accueil">
       <div
         class="hero min-h-screen"
         style="background-image: url(./src/assets/img/logo-laCagoule.png)"
       >
         <div class="hero-overlay"></div>
         <div class="hero-content text-neutral-content text-center">
-          <div class="max-w-md">
-            <div class="badge badge-soft badge-accent opacity-90">ACTION - MYSTÈRE - EXPLORATION</div>
-            <h1 class="titreHero mb-5 text-6xl font-bold text-center">La ville a ses secrets. À toi de les déterrer.</h1>
-            <p class="mb-5">Une ville sous l'emprise du crime. Des indices à déchiffrer. Des bombes à désamorcer. Et un empire à faire tomber.</p>
+          <div class="max-w-full max-w-5xl">
+            <div class="badge badge-soft badge-accent opacity-90 mb-5">ACTION - MYSTÈRE - EXPLORATION</div>
+            <h1 class="titreHero mb-5 text-6xl font-bold text-center mx-auto max-w-none w-full">La ville a ses secrets. <br> À toi de les déterrer.</h1>
+            <p class="mb-5 text-xl">Une ville sous l'emprise du crime. Des indices à déchiffrer. Des bombes à désamorcer. Et un empire à faire tomber.</p>
             <div class="aura">
   <a
               href="https://2535319.itch.io/la-cagoule"
               target="_blank"
-              class="btn btn-primary"
+              class="btn btn-xl btn-primary"
               >Jouer maintenant</a
             >
 </div>
@@ -110,19 +130,18 @@
       </div>
       <div class="lancement card card-side bg-base-200 shadow-lg m-10 h-100">
   <figure>
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
-      alt="Movie" />
+    <img src="./src/assets/img/bureau.png" alt="">
   </figure>
   <div class=" card-body">
     <h2 class="uno card-title text-6xl pb-10">LANCEMENT</h2>
     <p class="text-xl">DATE DE SORTIE | 10 décembre 2026 <br><br><br>PLATEFORME | itch.io</p>
     <div class="card-actions justify-end">
-      <button class="btn btn-primary">Lien itch.io</button>
+      <button class="btn btn-xl btn-primary">Lien itch.io</button>
     </div>
   </div>
 </div>
     </main>
+    </div>
     <footer
       class="footer footer-horizontal footer-center bg-primary text-primary-content p-5 h-35"
     >
@@ -134,6 +153,8 @@
         </p>
       </aside>
     </footer>
+
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

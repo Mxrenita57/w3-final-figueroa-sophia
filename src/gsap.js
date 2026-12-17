@@ -1,11 +1,45 @@
 import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import barba from "@barba/core";
+import clickSoundUrl from "./assets/audio/click.mp3";
 
 gsap.registerPlugin(SplitText);
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(DrawSVGPlugin);
+
+// MUSIQUE
+const musique = document.querySelector("#musique");
+const musicCheckbox = document.querySelector("#musicCheckbox");
+
+if (musique && musicCheckbox) {
+  musicCheckbox.addEventListener("change", async () => {
+    if (musicCheckbox.checked) {
+      try {
+        await musique.play();
+      } catch (error) {
+        console.log("Impossible de lancer la musique :", error);
+        musicCheckbox.checked = false;
+      }
+    } else {
+      musique.pause();
+    }
+  });
+}
+
+// SON DE click SUR LES LIENS DE NAVIGATION
+document.addEventListener("click", (event) => {
+  const lien = event.target.closest("a[data-navlink]");
+
+  if (!lien) return;
+
+  const clickSound = new Audio(clickSoundUrl);
+  clickSound.volume = 1;
+  clickSound.play().catch((error) => {
+    console.log("Erreur lors de la lecture du son :", error);
+  });
+});
 
 export function gsapAnimations() {
 
@@ -42,11 +76,8 @@ function animateNiveau({
     duration: 1,
     ease: "none",
   }, 0);
-
-  // 2. Apparition de l'image
   
 
-  // 3. Apparition de la description
   const split = SplitText.create(description, {
     type: "words"
   });
@@ -58,25 +89,6 @@ function animateNiveau({
     ease: "back.out(2)",
     stagger: 0.05,
   }, 1);
-
-  if (city) {
-    gsap.fromTo(city + " path",
-      {
-        drawSVG: "0%",
-      },
-      {
-        drawSVG: "100%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: city,
-          start: "center 66%",
-          end: "center 33%",
-          scrub: 1,
-          markers: false,
-        },
-      }
-    );
-  }
 
   return tl;
 }
@@ -146,9 +158,34 @@ gsap.from(rien.words, {
     ease: "back.out(2)",
     stagger: 0.05,
   });
-
-
   
+  function animateSVG(svg) {
+  if (svg) {
+    gsap.fromTo(svg + " path",
+      {
+        drawSVG: "0%",
+      },
+      {
+        drawSVG: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: svg,
+          start: "center 66%",
+          end: "center 33%",
+          scrub: 1,
+          markers: false,
+        },
+      }
+    );
+    }
+  }
+
+  animateSVG(".city");
+animateSVG(".metro");
+animateSVG(".toit");
+
+
+
 }
 
 
