@@ -8,7 +8,7 @@
   </head>
   <body>
     <header>
-      <div class="navbar bg-base-100 shadow-sm">
+      <div class="navbar bg-base-200 shadow-sm">
         <div class="navbar-start">
           <div class="dropdown">
             <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
@@ -30,13 +30,13 @@
             </div>
             <ul
               tabindex="-1"
-              class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
-              <li><a href="./index.html">Accueil</a></li>
+              <li><a class="text-2xl" href="./index.html">Accueil</a></li>
               <li>
-                <a href="./jeu.html">Jeu</a>
+                <a class="text-2xl" href="./jeu.html">Jeu</a>
               </li>
-              <li><a href="./contact.html">Contact</a></li>
+              <li><a class="text-2xl" href="./contact.html">Contact</a></li>
             </ul>
           </div>
           <img
@@ -48,11 +48,11 @@
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li><a href="./index.html">Accueil</a></li>
+            <li><a class="text-2xl" href="./index.html">Accueil</a></li>
             <li>
-              <a href="jeu.html">Jeu</a>
+              <a class="text-2xl" href="jeu.html">Jeu</a>
             </li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a class="text-2xl" href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div class="navbar-end">
@@ -86,45 +86,88 @@
       </div>
     </header>
     <main>
-      <div
-        class="hero min-h-screen"
-        style="background-image: url(./src/assets/img/logo-laCagoule.png)"
-      >
-        <div class="hero-overlay"></div>
-        <div class="hero-content text-neutral-content text-center">
-          <div class="max-w-md">
-            <div class="badge badge-soft badge-accent opacity-90">ACTION - MYSTÈRE - EXPLORATION</div>
-            <p>ACTION - MYSTÈRE - EXPLORATION</p>
-            <h1 class="titreHero mb-5 text-6xl font-bold ">La ville a ses secrets. À toi de les déterrer.</h1>
-            <p class="mb-5">Une ville sous l'emprise du crime. Des indices à déchiffrer. Des bombes à désamorcer. Et un empire à faire tomber.</p>
-            <a
-              href="https://2535319.itch.io/la-cagoule"
-              target="_blank"
-              class="btn btn-primary"
-              >Jouer maintenant</a
-            >
-            <!--target blank permet d'ouvrir le jeu dans un nouvel onglet (Ne
-            marche pas) -->
-          </div>
-        </div>
-      </div>
-      <div class="card card-side bg-base-100 shadow-sm">
-  <figure>
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
-      alt="Movie" />
-  </figure>
-  <div class="card-body">
-    <h2 class="card-title text-2xl">LANCEMENT</h2>
-    <p class="text-xl">DATE DE SORTIE | 10 décembre 2026 <br>PLATEFORME | itch.io</p>
-    <div class="card-actions justify-end">
-      <button class="btn btn-primary">Lien itch.io</button>
+      
+<section class="contact min-h-screen bg-base-100 flex flex-col items-center justify-center p-10">
+
+  <h1 class="text-5xl font-bold text-center mb-10">
+    Écris-moi!
+  </h1>
+
+  <form
+    action="https://formsubmit.co/TON-ADRESSE-EMAIL"
+    method="POST"
+    class="w-full max-w-2xl bg-base-200 p-8 rounded-2xl shadow-lg flex flex-col gap-5"
+  >
+
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-semibold">Nom complet</span>
+      </label>
+      <input
+        type="text"
+        name="name"
+        placeholder="Prénom Nom"
+        class="input input-bordered w-full"
+        required
+      />
     </div>
-  </div>
-</div>
+
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-semibold">Adresse courriel</span>
+      </label>
+      <input
+        type="email"
+        name="email"
+        placeholder="exemple@email.com"
+        class="input input-bordered w-full"
+        required
+      />
+    </div>
+
+    <!-- Sujet -->
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-semibold">Sujet</span>
+      </label>
+      <input
+        type="text"
+        name="_subject"
+        placeholder="Sujet de votre message"
+        class="input input-bordered w-full"
+        required
+      />
+    </div>
+
+    <!-- Message -->
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-semibold">Message</span>
+      </label>
+      <textarea
+        name="message"
+        placeholder="Écrivez votre message ici..."
+        class="textarea textarea-bordered w-full h-40"
+        required
+      ></textarea>
+    </div>
+
+    <!-- Configuration FormSubmit -->
+    <input type="hidden" name="_captcha" value="true" />
+    <input type="hidden" name="_template" value="table" />
+
+    <!-- Bouton -->
+    <button type="submit" class="btn btn-primary w-full">
+      Envoyer le message
+    </button>
+
+  </form>
+
+</section>
+
     </main>
     <footer
-      class="footer footer-horizontal footer-center bg-primary text-primary-content p-10"
+      class="footer footer-horizontal footer-center bg-primary text-primary-content p-5 h-35"
     >
       <aside>
         <p class="font-bold">
@@ -133,13 +176,6 @@
           Non affilié aux titulaires des droits.
         </p>
       </aside>
-      <nav>
-        <div class="grid grid-flow-col gap-4">
-          <a> itchio </a>
-          <a> </a>
-          <a> </a>
-        </div>
-      </nav>
     </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
