@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeu</title>
-    <script type="module" crossorigin src="./assets/main-Cs0HrEe_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-vtuP56eM.css">
+    <script type="module" crossorigin src="./assets/main-noNyOVws.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-mmJnKDUQ.css">
   </head>
   <body>
     <header>
-      <div class="navbar bg-base-100 shadow-sm">
+      <div class="navbar bg-base-200 shadow-sm">
         <div class="navbar-start">
           <div class="dropdown">
             <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
@@ -33,11 +33,19 @@
               tabindex="-1"
               class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
-              <li><a href="./index.html">Accueil</a></li>
               <li>
-                <a href="./jeu.html">Jeu</a>
+                <a class="text-2xl" href="./index.html" data-navlink="accueil"
+                  >Accueil</a
+                >
               </li>
-              <li><a href="./contact.html">Contact</a></li>
+              <li>
+                <a class="text-2xl" href="./jeu.html" data-navlink="jeu">Jeu</a>
+              </li>
+              <li>
+                <a class="text-2xl" href="./contact.html" data-navlink="contact"
+                  >Contact</a
+                >
+              </li>
             </ul>
           </div>
           <img
@@ -49,20 +57,43 @@
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li><a>Item 1</a></li>
             <li>
-              <details>
-                <summary>Parent</summary>
-                <ul class="p-2 bg-base-100 w-40 z-1">
-                  <li><a>Submenu 1</a></li>
-                  <li><a>Submenu 2</a></li>
-                </ul>
-              </details>
+              <a class="text-2xl" href="./index.html" data-navlink="accueil"
+                >Accueil</a
+              >
             </li>
-            <li><a>Item 3</a></li>
+            <li>
+              <a class="text-2xl" href="./jeu.html" data-navlink="jeu">Jeu</a>
+            </li>
+            <li>
+              <a class="text-2xl" href="./contact.html" data-navlink="contact"
+                >Contact</a
+              >
+            </li>
           </ul>
         </div>
         <div class="navbar-end">
+          <!-- Lecteur audio : reste en dehors de Barba -->
+          <audio id="musique" loop>
+            <source
+              src="./assets/Assets___Audio_atlasaudio-spy-theme-617610-EF2OkNDn.mp3"
+              type="audio/mpeg"
+            />
+          </audio>
+
+          <!-- Bouton audio ON / OFF -->
+          <label id="bouton-son" class="swap swap-rotate">
+            <input type="checkbox" id="musicCheckbox" />
+
+            <!-- Musique désactivée -->
+            <div
+              class="swap-off h-10 w-10 fill-current icon-audio-lines-off"
+            ></div>
+
+            <!-- Musique activée -->
+            <div class="swap-on h-10 w-10 fill-current icon-audio-lines"></div>
+          </label>
+
           <label class="swap swap-rotate">
             <!-- this hidden checkbox controls the state -->
             <input
@@ -96,26 +127,168 @@
         </div>
       </div>
     </header>
-    <main>
-      <div class="concept card bg-base-200 min-h-screen p-20">
-        <h1 class="text-6xl text-center p-20">À propos du jeu</h1>
-        <p class="text-center text-2xl"><span class="font-bold">La Cagoule</span> est un jeu d'action et de
-        mystère qui plonge le joueur au cœur d'une ville contrôlée par le
-        <span class="font-bold">le crime organisé</span>. À travers trois
-        environnements distincts, le joueur devra explorer, récolter des
-        indices, résoudre des <span class="font-bold">énigmes</span> et
-        affronter différents adversaires afin de démanteler une organisation
-        criminelle.</p>
+    <div data-barba="wrapper">
+      <main data-barba="container" data-barba-namespace="jeu">
+        <div class="concept card bg-base-100 min-h-screen">
+          <h1 class="aPropos text-6xl text-center pt-40 font-bold">
+            À propos du jeu
+          </h1>
+          <p class="aRien text-center text-4xl pl-100 pr-100 pt-40">
+            <span class="font-bold">La Cagoule</span> est un jeu d'action et de
+            mystère qui plonge le joueur au cœur d'une ville contrôlée par le
+            <span class="font-bold">le crime organisé</span>. À travers trois
+            environnements distincts, le joueur devra explorer, récolter des
+            indices, résoudre des <span class="font-bold">énigmes</span> et
+            affronter différents adversaires afin de démanteler une organisation
+            criminelle.
+          </p>
+        </div>
+        <section class="niveauUn p-10 h-screen">
+          <div class="nStage w-full h-full">
+            <h1 class="text-center text-6xl nPartieUn">Niveau 1</h1>
+            <div class="nImage flex justify-center w-full h-50">
+              <svg
+                class="city overflow-visible"
+                viewBox="0 0 213 184"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M190.833 34.6579H120.208V88.8038H172V166.491H157.875V102.929H96.6667V166.491H82.5417V23.9229L51.9375 2.5L21.3333 23.9229V166.491H2.5V180.616H209.667V166.491H190.833V34.6579ZM162.583 74.6788H148.458V55.8454H162.583V74.6788ZM59 133.533H44.875V114.7H59V133.533ZM59 100.575H44.875V81.7413H59V100.575ZM59 67.6163H44.875V48.7829H59V67.6163ZM141.396 138.241H113.146V124.116H141.396V138.241Z"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                  stroke="black"
+                />
+              </svg>
+            </div>
+            <h1 class="text-center text-6xl nPartieDeux">LE CENTRE-VILLE</h1>
+            <p class="nUnDesc text-center text-4xl pt-30">
+              Attaquer et vaincre un associé de l'ennemi et désamorçer la bombe
+            </p>
+          </div>
+        </section>
+        <section class="niveauDeux p-10 h-screen">
+          <div class="nStageDeux w-full h-full">
+            <h1 class="text-center text-6xl nDeuxPartieUn">Niveau 2</h1>
+            <div class="nDeuxImage flex justify-center w-full h-50">
+              <svg
+                class="metro"
+                width="200"
+                height="200"
+                viewBox="0 0 200 200"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <mask id="stroke0_5_4" fill="white">
+                  <path
+                    d="M64.7292 129.458C67.3703 129.458 69.9032 130.508 71.7708 132.375C73.6383 134.243 74.6875 136.776 74.6875 139.417C74.6875 142.058 73.6383 144.591 71.7708 146.458C69.9032 148.326 67.3703 149.375 64.7292 149.375C62.0881 149.375 59.5551 148.326 57.6876 146.458C55.82 144.591 54.7708 142.058 54.7708 139.417C54.7708 136.776 55.82 134.243 57.6876 132.375C59.5551 130.508 62.0881 129.458 64.7292 129.458ZM49.7917 69.7083H149.375V119.5H49.7917V69.7083ZM134.438 129.458C137.079 129.458 139.612 130.508 141.479 132.375C143.347 134.243 144.396 136.776 144.396 139.417C144.396 142.058 143.347 144.591 141.479 146.458C139.612 148.326 137.079 149.375 134.438 149.375C131.796 149.375 129.263 148.326 127.396 146.458C125.528 144.591 124.479 142.058 124.479 139.417C124.479 136.776 125.528 134.243 127.396 132.375C129.263 130.508 131.796 129.458 134.438 129.458ZM159.333 138.222V69.7083C159.333 43.6175 132.645 39.8333 99.5833 39.8333C69.7083 39.8333 39.8333 43.5179 39.8333 69.7083V138.222C39.8333 145.141 42.5822 151.778 47.4752 156.671C49.8979 159.093 52.7742 161.015 55.9396 162.326C59.1051 163.638 62.4979 164.313 65.9242 164.313L54.7708 175.466V179.25H71.4013L86.3388 164.313H114.521L129.458 179.25H144.396V175.466L133.143 164.313C147.583 164.313 159.333 152.661 159.333 138.222ZM157.342 7.96667C183.93 18.3233 199.167 40.3312 199.167 68.3142V199.167H0V68.3142C0 40.3312 15.2362 18.3233 41.825 7.96667C59.75 0.89625 81.0608 0 99.5833 0C118.106 0 139.417 0.89625 157.342 7.96667Z"
+                  />
+                </mask>
+                <path
+                  d="M64.7292 129.458C67.3703 129.458 69.9032 130.508 71.7708 132.375C73.6383 134.243 74.6875 136.776 74.6875 139.417C74.6875 142.058 73.6383 144.591 71.7708 146.458C69.9032 148.326 67.3703 149.375 64.7292 149.375C62.0881 149.375 59.5551 148.326 57.6876 146.458C55.82 144.591 54.7708 142.058 54.7708 139.417C54.7708 136.776 55.82 134.243 57.6876 132.375C59.5551 130.508 62.0881 129.458 64.7292 129.458ZM49.7917 69.7083H149.375V119.5H49.7917V69.7083ZM134.438 129.458C137.079 129.458 139.612 130.508 141.479 132.375C143.347 134.243 144.396 136.776 144.396 139.417C144.396 142.058 143.347 144.591 141.479 146.458C139.612 148.326 137.079 149.375 134.438 149.375C131.796 149.375 129.263 148.326 127.396 146.458C125.528 144.591 124.479 142.058 124.479 139.417C124.479 136.776 125.528 134.243 127.396 132.375C129.263 130.508 131.796 129.458 134.438 129.458ZM159.333 138.222V69.7083C159.333 43.6175 132.645 39.8333 99.5833 39.8333C69.7083 39.8333 39.8333 43.5179 39.8333 69.7083V138.222C39.8333 145.141 42.5822 151.778 47.4752 156.671C49.8979 159.093 52.7742 161.015 55.9396 162.326C59.1051 163.638 62.4979 164.313 65.9242 164.313L54.7708 175.466V179.25H71.4013L86.3388 164.313H114.521L129.458 179.25H144.396V175.466L133.143 164.313C147.583 164.313 159.333 152.661 159.333 138.222ZM157.342 7.96667C183.93 18.3233 199.167 40.3312 199.167 68.3142V199.167H0V68.3142C0 40.3312 15.2362 18.3233 41.825 7.96667C59.75 0.89625 81.0608 0 99.5833 0C118.106 0 139.417 0.89625 157.342 7.96667Z"
+                  stroke-width="10"
+                  stroke-linejoin="round"
+                  stroke="black"
+                  mask="url(#stroke0_5_4)"
+                />
+              </svg>
+            </div>
+            <h1 class="text-center text-6xl nDeuxPartieDeux">LE MÉTRO</h1>
+            <p class="nDeuxDesc text-center text-4xl pt-30">
+              Réparer le panneau électrique défectueux pour donner accès à la
+              salle où se trouve la 2ème bombe à désamorcer
+            </p>
+          </div>
+        </section>
+        <section class="niveauTrois p-10 h-screen">
+          <div class="nStageTrois w-full h-full">
+            <h1 class="text-center text-6xl nTroisPartieUn">Niveau 3</h1>
+            <div class="nTroisImage flex justify-center w-full h-50">
+              <svg
+                class="toit"
+                width="256"
+                height="198"
+                viewBox="0 0 256 198"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <mask id="stroke0_6_35" fill="white">
+                  <path
+                    d="M93 197.625V127.875H162.75V197.625H93ZM116.25 174.375H139.5V151.125H116.25V174.375ZM13.95 116.25L0 97.65L127.875 0L174.375 35.4563V11.625H209.25V62.1938L255.75 97.65L241.8 116.25L127.875 29.3531L13.95 116.25Z"
+                  />
+                </mask>
+                <path
+                  d="M93 197.625V127.875H162.75V197.625H93ZM116.25 174.375H139.5V151.125H116.25V174.375ZM13.95 116.25L0 97.65L127.875 0L174.375 35.4563V11.625H209.25V62.1938L255.75 97.65L241.8 116.25L127.875 29.3531L13.95 116.25Z"
+                  stroke-width="10"
+                  stroke-linejoin="round"
+                  stroke="black"
+                  mask="url(#stroke0_6_35)"
+                />
+              </svg>
+            </div>
+            <h1 class="text-center text-6xl nTroisPartieDeux">LE TOIT</h1>
+            <p class="nTroisDesc text-center text-4xl pt-30">
+              Débarrer la porte menant au toit et faire tomber le Big Boss
+            </p>
+          </div>
+        </section>
+        
+<section class="controles card bg-base-200 m-20 p-10">
+  <h1 class="text-6xl text-center font-bold mb-12">Contrôles</h1>
+
+  <div class="flex justify-center items-stretch gap-12">
+
+    <div class="card w-1/2 bg-base-300 card-lg shadow-sm">
+      <div class="card-body items-center justify-center">
+
+        <p class="card-title text-center pb-4 text-2xl">Déplacement</p>
+
+        <div class="flex w-full justify-center text-6xl">
+          <kbd class="kbd kbd-xl icon-chevron-up w-15 h-15"></kbd>
+        </div>
+
+        <div class="flex w-full justify-center gap-20 text-6xl">
+          <kbd class="kbd kbd-xl icon-chevron-left w-15 h-15"></kbd>
+          <kbd class="kbd kbd-xl icon-chevron-right w-15 h-15"></kbd>
+        </div>
+
+        <div class="flex w-full justify-center text-6xl">
+          <kbd class="kbd kbd-xl icon-chevron-down w-15 h-15"></kbd>
+        </div>
+
       </div>
-      <div><h1 class="n text-center text-6xl">Niveau 1| LE CENTRE-VILLE</h1><p> – Découvrir la lettre dans le bureau – Trouver l’associé de l’ennemi et le combattre – Dialogue donne indice pour la combinaison bombe 1 – Trouver la bombe avant que le compteur finisse (60sec) – Choisir le bon ordre des cables à placer – Obtention d’un outil : Analyseur électrique</p></div>
+    </div>
 
+    <div class="card w-1/2 bg-base-300 card-lg shadow-sm">
+      <div class="card-body items-center justify-center gap-6">
 
+        <p class="card-title text-center text-2xl pt-13">Autres contrôles</p>
 
-      <div><p>Niveau 2 | LE MÉTRO – Découvrir la lettre placée dans le métro – Trouver la salle de maintenance – Analyser les panneaux électriques – Observer les indices donnés – Réparer panneau défectueux en ordonnant les interrupteurs (idée animation : interrupteurs allant de gauche a droite en scrollant) dans le bon ordre – La porte qui cache la bombe s’ouvre, jouer au mini jeu pour la désamorcer </p></div>
-      <div><p>Niveau 3 | LE TOIT – Explorer les couloirs – Trouver les indices – Appuyer sur les voyants colorés dans le bon ordre – Nouvelle arme : Baton baseball – Dialogue avec le big boss – Combat final – Victoire</p></div>
-    </main>
+        <div class="text-xl text-center font-semibold">
+          Appuie sur <kbd class="kbd kbd-xl">F</kbd>
+          pour attaquer.
+        </div>
+
+        <div class="text-xl text-center font-semibold">
+          Appuie sur <kbd class="kbd kbd-xl">E</kbd>
+          pour interagir avec des objets.
+        </div>
+
+        <div class="text-xl text-center font-semibold">
+          Appuie sur <kbd class="kbd kbd-xl">Q</kbd>
+          pour utiliser l'analyseur électrique (obtenu seulement après avoir réussi le niveau 1)
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      </main>
+    </div>
     <footer
-      class="footer footer-horizontal footer-center bg-primary text-primary-content p-10"
+      class="footer footer-horizontal footer-center bg-primary text-primary-content p-5 h-35"
     >
       <aside>
         <p class="font-bold">
@@ -124,13 +297,6 @@
           Non affilié aux titulaires des droits.
         </p>
       </aside>
-      <nav>
-        <div class="grid grid-flow-col gap-4">
-          <a> itchio </a>
-          <a> </a>
-          <a> </a>
-        </div>
-      </nav>
     </footer>
   </body>
 </html>
